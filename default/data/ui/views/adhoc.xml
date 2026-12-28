@@ -1,0 +1,567 @@
+<dashboard version="2" theme="dark">
+  <label>Ad hoc sendemail</label>
+  <description>Searches that sent e-mail with the sendemail command.</description>
+  <definition><![CDATA[
+{
+  "title": "Ad hoc sendemail",
+  "description": "Searches that sent e-mail with the sendemail command.",
+  "dataSources": {
+    "ds_21": {
+      "type": "ds.search",
+      "options": {
+        "query": "| `erg_sendemail` | eval severity=if(verdict=\"allowed\",\"low\",\"high\") | table _time user to verdict severity search | sort - _time",
+        "queryParameters": {
+          "earliest": "$tr.earliest$",
+          "latest": "$tr.latest$"
+        }
+      },
+      "name": "ds_21"
+    }
+  },
+  "visualizations": {
+    "viz_2": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "fillOpacity": 1,
+        "strokeColor": "#2A2F38",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/email_recipient_allowlist_guard_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_3": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/email_recipient_allowlist_guard_for_splunk/icons/home.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/email_recipient_allowlist_guard_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_4": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**Overview**](/app/email_recipient_allowlist_guard_for_splunk/overview)",
+        "fontColor": "#C9CED6",
+        "fontSize": "small"
+      }
+    },
+    "viz_5": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "fillOpacity": 1,
+        "strokeColor": "#2A2F38",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/email_recipient_allowlist_guard_for_splunk/rules",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_6": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/email_recipient_allowlist_guard_for_splunk/icons/filter.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/email_recipient_allowlist_guard_for_splunk/rules",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_7": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**Rules**](/app/email_recipient_allowlist_guard_for_splunk/rules)",
+        "fontColor": "#C9CED6",
+        "fontSize": "small"
+      }
+    },
+    "viz_8": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "fillOpacity": 1,
+        "strokeColor": "#2A2F38",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/email_recipient_allowlist_guard_for_splunk/fix",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_9": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/email_recipient_allowlist_guard_for_splunk/icons/trash.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/email_recipient_allowlist_guard_for_splunk/fix",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_10": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**Fix**](/app/email_recipient_allowlist_guard_for_splunk/fix)",
+        "fontColor": "#C9CED6",
+        "fontSize": "small"
+      }
+    },
+    "viz_11": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#D97706",
+        "fillOpacity": 0.9,
+        "strokeColor": "#D97706",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/email_recipient_allowlist_guard_for_splunk/adhoc",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_12": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/email_recipient_allowlist_guard_for_splunk/icons/zap_on.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/email_recipient_allowlist_guard_for_splunk/adhoc",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_13": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**sendemail**](/app/email_recipient_allowlist_guard_for_splunk/adhoc)",
+        "fontColor": "#FFFFFF",
+        "fontSize": "small"
+      }
+    },
+    "viz_14": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "fillOpacity": 1,
+        "strokeColor": "#2A2F38",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/email_recipient_allowlist_guard_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_15": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/email_recipient_allowlist_guard_for_splunk/icons/book.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/email_recipient_allowlist_guard_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_16": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**Guide**](/app/email_recipient_allowlist_guard_for_splunk/guide)",
+        "fontColor": "#C9CED6",
+        "fontSize": "small"
+      }
+    },
+    "viz_17": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#D97706",
+        "strokeOpacity": 0.6,
+        "rx": 10
+      }
+    },
+    "viz_18": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/email_recipient_allowlist_guard_for_splunk/icons/app.png",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_19": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Ad hoc sendemail\nSearches that sent e-mail with the sendemail command.",
+        "fontColor": "#E6E9EE",
+        "fontSize": "large"
+      }
+    },
+    "viz_20": {
+      "type": "splunk.table",
+      "title": "sendemail searches",
+      "options": {
+        "backgroundColor": "#171A20",
+        "count": 12,
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(tableAltRowBackgroundColorsByBackgroundColor)",
+          "headerBackgroundColor": "> backgroundColor | setColorChannel(tableHeaderBackgroundColorConfig)"
+        },
+        "columnFormat": {
+          "severity": {
+            "rowBackgroundColors": "> table | seriesByName(\"severity\") | matchValue(sevMap)"
+          },
+          "urgency": {
+            "rowBackgroundColors": "> table | seriesByName(\"urgency\") | matchValue(sevMap)"
+          },
+          "status": {
+            "rowBackgroundColors": "> table | seriesByName(\"status\") | matchValue(sevMap)"
+          },
+          "result": {
+            "rowBackgroundColors": "> table | seriesByName(\"result\") | matchValue(sevMap)"
+          }
+        }
+      },
+      "dataSources": {
+        "primary": "ds_21"
+      },
+      "context": {
+        "sevMap": [
+          {
+            "match": "critical",
+            "value": "#DC4E41"
+          },
+          {
+            "match": "high",
+            "value": "#F1813F"
+          },
+          {
+            "match": "medium",
+            "value": "#F8BE34"
+          },
+          {
+            "match": "low",
+            "value": "#53A051"
+          },
+          {
+            "match": "info",
+            "value": "#006D9C"
+          },
+          {
+            "match": "informational",
+            "value": "#006D9C"
+          },
+          {
+            "match": "ok",
+            "value": "#53A051"
+          },
+          {
+            "match": "violation",
+            "value": "#DC4E41"
+          },
+          {
+            "match": "dry run",
+            "value": "#006D9C"
+          },
+          {
+            "match": "applied",
+            "value": "#53A051"
+          },
+          {
+            "match": "error",
+            "value": "#DC4E41"
+          }
+        ]
+      }
+    }
+  },
+  "inputs": {
+    "input_1": {
+      "type": "input.timerange",
+      "title": "Time range",
+      "options": {
+        "token": "tr",
+        "defaultValue": "-30d@d,now"
+      }
+    }
+  },
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {}
+        }
+      }
+    },
+    "tokens": {
+      "default": {
+        "node": {
+          "value": "*"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "globalInputs": [
+      "input_1"
+    ],
+    "structure": [
+      {
+        "item": "viz_2",
+        "type": "block",
+        "position": {
+          "x": 10,
+          "y": 0,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "viz_3",
+        "type": "block",
+        "position": {
+          "x": 22,
+          "y": 10,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "viz_4",
+        "type": "block",
+        "position": {
+          "x": 52,
+          "y": 9,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_5",
+        "type": "block",
+        "position": {
+          "x": 218,
+          "y": 0,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "viz_6",
+        "type": "block",
+        "position": {
+          "x": 230,
+          "y": 10,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "viz_7",
+        "type": "block",
+        "position": {
+          "x": 260,
+          "y": 9,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_8",
+        "type": "block",
+        "position": {
+          "x": 426,
+          "y": 0,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "viz_9",
+        "type": "block",
+        "position": {
+          "x": 438,
+          "y": 10,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 468,
+          "y": 9,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 634,
+          "y": 0,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 646,
+          "y": 10,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 676,
+          "y": 9,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_14",
+        "type": "block",
+        "position": {
+          "x": 842,
+          "y": 0,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "viz_15",
+        "type": "block",
+        "position": {
+          "x": 854,
+          "y": 10,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "viz_16",
+        "type": "block",
+        "position": {
+          "x": 884,
+          "y": 9,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_17",
+        "type": "block",
+        "position": {
+          "x": 10,
+          "y": 56,
+          "w": 1420,
+          "h": 104
+        }
+      },
+      {
+        "item": "viz_18",
+        "type": "block",
+        "position": {
+          "x": 26,
+          "y": 72,
+          "w": 72,
+          "h": 72
+        }
+      },
+      {
+        "item": "viz_19",
+        "type": "block",
+        "position": {
+          "x": 112,
+          "y": 68,
+          "w": 980,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_20",
+        "type": "block",
+        "position": {
+          "x": 10,
+          "y": 174,
+          "w": 1420,
+          "h": 560
+        }
+      }
+    ],
+    "options": {
+      "width": 1440,
+      "height": 768,
+      "display": "auto-scale",
+      "backgroundColor": "#0E1014",
+      "backgroundImage": {
+        "src": "/static/app/email_recipient_allowlist_guard_for_splunk/bg.svg",
+        "sizeType": "cover"
+      },
+      "submitButton": false
+    }
+  }
+}
+]]></definition>
+  <meta type="hiddenElements"><![CDATA[{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}]]></meta>
+</dashboard>

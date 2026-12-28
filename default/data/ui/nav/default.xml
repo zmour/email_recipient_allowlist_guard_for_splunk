@@ -1,0 +1,8 @@
+<nav search_view="search" color="#D97706">
+  <view name="overview" default="true" />
+  <view name="rules" />
+  <view name="fix" />
+  <view name="adhoc" />
+  <view name="guide" />
+  <view name="search" />
+</nav>
